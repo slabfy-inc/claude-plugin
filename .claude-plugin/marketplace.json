@@ -1,0 +1,12 @@
+{
+  "name": "slabfy",
+  "owner": { "name": "Slabfy", "email": "support@slabfy.com" },
+  "metadata": { "description": "Slabfy for Claude: card values and your card business." },
+  "plugins": [
+    {
+      "name": "slabfy",
+      "source": "./plugins/slabfy",
+      "description": "Price sports and trading cards and run your card business from Claude: inventory, sales, shows, consignments, listings, and orders."
+    }
+  ]
+}

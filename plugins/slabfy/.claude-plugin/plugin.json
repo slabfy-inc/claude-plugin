@@ -1,0 +1,9 @@
+{
+  "name": "slabfy",
+  "displayName": "Slabfy",
+  "version": "1.0.0",
+  "description": "Price sports and trading cards and run your card business from Claude: inventory, sales, shows, consignments, listings, and orders.",
+  "author": { "name": "Slabfy", "email": "support@slabfy.com", "url": "https://slabfy.com" },
+  "homepage": "https://slabfy.com/mcp/docs",
+  "keywords": ["sports cards", "trading cards", "pokemon", "card prices", "grading", "inventory", "consignment", "card shows"]
+}

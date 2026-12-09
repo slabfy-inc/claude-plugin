@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "slabfy": {
+      "type": "http",
+      "url": "https://slabfy.com/mcp"
+    }
+  }
+}
