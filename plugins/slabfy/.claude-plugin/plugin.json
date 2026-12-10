@@ -22,5 +22,8 @@
     "card shows"
   ],
   "privacyPolicyUrl": "https://slabfy.com/privacy",
-  "icon": ".claude-plugin/icon.png"
+  "icon": ".claude-plugin/icon.png",
+  "termsOfServiceUrl": "https://slabfy.com/terms",
+  "supportUrl": "https://slabfy.com/contact",
+  "documentationUrl": "https://slabfy.com/mcp/docs"
 }
