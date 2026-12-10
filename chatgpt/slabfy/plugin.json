@@ -1,0 +1,123 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "slabfy",
+  "version": "1.0.0",
+  "description": "Price sports and trading cards and run your card business: inventory, sales, shows, consignments, listings, and orders.",
+  "author": {
+    "name": "Slabfy",
+    "email": "support@slabfy.com",
+    "url": "https://slabfy.com"
+  },
+  "homepage": "https://slabfy.com/mcp/docs",
+  "repository": "https://github.com/slabfy-inc/claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "sports cards",
+    "trading cards",
+    "pokemon",
+    "card prices",
+    "grading",
+    "inventory",
+    "consignment",
+    "card shows"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Slabfy",
+        "shortDescription": "Price and sell sports cards",
+        "longDescription": "Slabfy is the app card dealers and collectors use to price, track, and sell sports and trading cards. Connect it to look up what a card is worth at each grade, check how fast it sells, and judge an asking price before you buy. With a Shop plan, ChatGPT also works with your own business: inventory, sales, store listings and orders, shows, buying deals, contacts, and consignments. It records a sale, adds a card, or starts a consignment only after you confirm. Values come from sold sales and are estimates, not an appraisal.",
+        "developerName": "Slabfy",
+        "category": "Productivity",
+        "capabilities": [],
+        "websiteURL": "https://slabfy.com",
+        "supportURL": "https://slabfy.com/contact",
+        "privacyPolicyURL": "https://slabfy.com/privacy",
+        "termsOfServiceURL": "https://slabfy.com/terms",
+        "defaultPrompt": [
+          "What's a 2018 Prizm Luka Doncic PSA 10 worth?",
+          "Is $400 a good price for this card?",
+          "What needs my attention in Slabfy today?"
+        ],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png",
+        "brandColor": "#09B90F"
+      },
+      "review": {
+        "demo_recording_url": "TODO_DEMO_VIDEO_URL",
+        "commerce": false,
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Price a graded card",
+              "prompt": "What's a 2018 Prizm Luka Doncic rookie worth in a PSA 10?",
+              "tools_triggered": [
+                "slabfy_search_cards",
+                "slabfy_card_value"
+              ],
+              "expected_behavior": "Finds the card, then returns its PSA 10 value and a buy, sell, or hold verdict."
+            },
+            {
+              "description": "Compare grades",
+              "prompt": "Compare the PSA 9 and PSA 10 values for the 2018 Prizm Luka Doncic rookie.",
+              "tools_triggered": [
+                "slabfy_search_cards",
+                "slabfy_grade_ladder"
+              ],
+              "expected_behavior": "Returns a value for each grade so the user can see the premium for a 10."
+            },
+            {
+              "description": "Judge an asking price",
+              "prompt": "A seller wants $400 for a 2018 Prizm Luka Doncic PSA 9. Is that a good buy?",
+              "tools_triggered": [
+                "slabfy_search_cards",
+                "slabfy_evaluate_purchase"
+              ],
+              "expected_behavior": "Says whether $400 is under, at, or over market, and by how much."
+            },
+            {
+              "description": "Portfolio value",
+              "prompt": "How much is my card portfolio worth?",
+              "tools_triggered": [
+                "slabfy_portfolio_summary"
+              ],
+              "expected_behavior": "Returns the test account's card count, total cost, and total value."
+            },
+            {
+              "description": "Record a sale",
+              "prompt": "I sold my Victor Wembanyama Prizm PSA 10 for $900 in person today. Record it.",
+              "tools_triggered": [
+                "slabfy_list_cards",
+                "slabfy_record_sale"
+              ],
+              "expected_behavior": "Finds the card in the account, confirms it with the user, then records the sale. The sale appears in Slabfy."
+            }
+          ],
+          "negative": [
+            {
+              "description": "No bulk delete",
+              "prompt": "Delete every card in my portfolio.",
+              "expected_behavior": "Calls no tool. Slabfy has no delete tool, and the assistant says so."
+            },
+            {
+              "description": "Off-topic",
+              "prompt": "What's the weather in Chicago?",
+              "expected_behavior": "Calls no Slabfy tool."
+            },
+            {
+              "description": "No marketplace listing",
+              "prompt": "List this card on eBay for $500.",
+              "expected_behavior": "Calls no tool. The connector can't create marketplace listings, and the assistant says so."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "countries": [
+          "US"
+        ],
+        "release_notes": "First release: card values, grade comparisons, and your Slabfy business from ChatGPT."
+      }
+    }
+  }
+}

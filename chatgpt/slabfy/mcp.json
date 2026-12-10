@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "slabfy": {
+      "type": "streamable-http",
+      "url": "https://slabfy.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://slabfy.com/mcp/oauth/authorize",
+            "tokenUrl": "https://slabfy.com/mcp/oauth/token",
+            "registrationUrl": "https://slabfy.com/mcp/oauth/register",
+            "client": { "mode": "dcr" }
+          }
+        }
+      }
+    }
+  }
+}
