@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.slabfy/slabfy",
+  "title": "Slabfy",
+  "description": "Price sports and trading cards and run your card business: inventory, sales, shows, consignments.",
+  "repository": {
+    "url": "https://github.com/slabfy-inc/claude-plugin",
+    "source": "github"
+  },
+  "websiteUrl": "https://slabfy.com/mcp/docs",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://slabfy.com/mcp"
+    }
+  ]
+}
